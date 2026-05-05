@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Quadratische Funktionen – Zusammenfassung Klasse 10 (NRW)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- MathJax für sauberen LaTeX-Satz -->
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<!-- Schriftarten -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #faf6ef;
+    --paper: #ffffff;
+    --ink: #1a1d24;
+    --muted: #5a5f6a;
+    --line: #e6dfd1;
+    --accent: #c2410c;       /* warmes Rot-Orange */
+    --accent-soft: #fde9d6;
+    --easy: #0f7a4a;          /* grün */
+    --easy-soft: #e3f3eb;
+    --hard: #1e3a8a;          /* tiefes Blau */
+    --hard-soft: #e3e9f7;
+    --highlight: #fef3c7;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 28px 96px;
+  }
+
+  /* Kopfzeile */
+  header.title {
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+  header.title .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  header.title h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  header.title p {
+    color: var(--muted);
+    margin: 0;
+    max-width: 640px;
+  }
+
+  /* Inhaltsverzeichnis */
+  nav.toc {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+  nav.toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 32px;
+  }
+  nav.toc li { margin-bottom: 4px; break-inside: avoid; }
+  nav.toc a { color: var(--ink); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+
+  /* Abschnitte */
+  section {
+    margin-bottom: 56px;
+    scroll-margin-top: 20px;
+  }
+  section > h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  section > h2 .num {
+    color: var(--accent);
+    font-weight: 900;
+    margin-right: 10px;
+  }
+  section .lead {
+    color: var(--muted);
+    margin-top: 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    margin: 28px 0 8px;
+    letter-spacing: -0.005em;
+  }
+  h4 {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 18px 0 6px;
+  }
+
+  p { margin: 0 0 12px; }
+
+  /* Formel-Hervorhebung */
+  .formel-box {
+    background: var(--paper);
+    border-left: 4px solid var(--accent);
+    padding: 14px 20px;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+    overflow-x: auto;
+  }
+
+  .merkkasten {
+    background: var(--accent-soft);
+    border: 1px solid #f3c8a3;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .merkkasten .label {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .merkkasten p:last-child { margin-bottom: 0; }
+
+  /* Tabellen */
+  table {
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-variant-numeric: tabular-nums;
+    background: var(--paper);
+  }
+  table.werte th, table.werte td {
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    text-align: center;
+    min-width: 44px;
+  }
+  table.werte th {
+    background: #f5efe2;
+    font-weight: 600;
+  }
+  table.darstellung {
+    width: 100%;
+  }
+  table.darstellung th, table.darstellung td {
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.darstellung th {
+    background: #f5efe2;
+    font-weight: 600;
+  }
+
+  /* Aufgabenkästen */
+  .aufgabe {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    border: 1px solid;
+  }
+  .aufgabe .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .aufgabe h4 {
+    margin-top: 0;
+    color: var(--ink);
+  }
+  .aufgabe.niveau-1 {
+    background: var(--easy-soft);
+    border-color: #b8dcc8;
+  }
+  .aufgabe.niveau-1 .badge {
+    background: var(--easy);
+    color: white;
+  }
+  .aufgabe.niveau-2 {
+    background: var(--hard-soft);
+    border-color: #b6c1de;
+  }
+  .aufgabe.niveau-2 .badge {
+    background: var(--hard);
+    color: white;
+  }
+
+  details.loesung {
+    margin-top: 12px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 5px;
+    padding: 10px 14px;
+    border: 1px dashed rgba(0,0,0,0.15);
+  }
+  details.loesung summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+    list-style: none;
+  }
+  details.loesung summary::-webkit-details-marker { display: none; }
+  details.loesung summary::before {
+    content: "▶ ";
+    font-size: 10px;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  details.loesung[open] summary::before {
+    content: "▼ ";
+  }
+  details.loesung[open] summary {
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+
+  /* Schritt-für-Schritt-Liste */
+  ol.schritte {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: schritt;
+  }
+  ol.schritte > li {
+    counter-increment: schritt;
+    padding: 8px 0 8px 44px;
+    position: relative;
+    border-bottom: 1px dotted var(--line);
+  }
+  ol.schritte > li:last-child { border-bottom: none; }
+  ol.schritte > li::before {
+    content: counter(schritt);
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  ul.bullets {
+    padding-left: 22px;
+    margin: 8px 0 14px;
+  }
+  ul.bullets li { margin-bottom: 4px; }
+
+  /* SVG-Graph */
+  .graph-container {
+    text-align: center;
+    margin: 16px 0;
+  }
+  .graph-container svg {
+    max-width: 100%;
+    height: auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .graph-container .caption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* Zwei-Spalten-Layout für Werte+Graph */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 16px 0;
+  }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+    nav.toc ol { columns: 1; }
+  }
+
+  /* Highlight inline */
+  .key { background: var(--highlight); padding: 1px 4px; border-radius: 3px; }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <div class="kicker">Mathematik · Klasse 10 · NRW</div>
+  <h1>Quadratische Funktionen</h1>
+  <p>Eine Zusammenfassung zu den drei Darstellungsformen, der Scheitelpunktsform, der quadratischen Ergänzung, der p-q-Formel und Textaufgaben — mit Beispielen auf zwei Niveaustufen.</p>
+</header>
+
+<nav class="toc">
+  <h2>Inhalt</h2>
+  <ol>
+    <li><a href="#einfuehrung">Was sind quadratische Funktionen?</a></li>
+    <li><a href="#darstellungen">Die drei Darstellungsformen</a></li>
+    <li><a href="#scheitelpunktsform">Scheitelpunktsform</a></li>
+    <li><a href="#qe">Quadratische Ergänzung</a></li>
+    <li><a href="#nullstellen">Nullstellen mit der p-q-Formel</a></li>
+    <li><a href="#textaufgaben">Textaufgaben</a></li>
+    <li><a href="#cheatsheet">Spickzettel</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="einfuehrung">
+  <h2><span class="num">1.</span>Was sind quadratische Funktionen?</h2>
+  <p class="lead">Eine quadratische Funktion ist eine Funktion, in der die Variable $x$ zur zweiten Potenz vorkommt. Ihr Graph ist immer eine <strong>Parabel</strong>.</p>
+
+  <h3>Die Normalform</h3>
+  <p>Die allgemeine Form (auch <em>Polynomform</em>) lautet:</p>
+  <div class="formel-box">
+    $$ f(x) = a x^2 + b x + c \quad \text{mit } a \neq 0 $$
+  </div>
+
+  <h4>Bedeutung der Parameter</h4>
+  <ul class="bullets">
+    <li><strong>$a$</strong> — Streckungsfaktor: Ist $a > 0$, ist die Parabel <em>nach oben</em> geöffnet. Ist $a < 0$, ist sie <em>nach unten</em> geöffnet. Je größer $|a|$, desto schmaler die Parabel.</li>
+    <li><strong>$b$</strong> — beeinflusst die Lage des Scheitels in $x$-Richtung.</li>
+    <li><strong>$c$</strong> — der $y$-Achsenabschnitt: $f(0) = c$.</li>
+  </ul>
+
+  <p>Die einfachste quadratische Funktion ist die <strong>Normalparabel</strong> $f(x) = x^2$ mit dem Scheitelpunkt $S(0\,|\,0)$.</p>
+
+  <div class="merkkasten">
+    <span class="label">Merke</span>
+    <p>Jede Parabel ist <strong>achsensymmetrisch</strong> zur senkrechten Geraden durch ihren Scheitelpunkt. Der Scheitelpunkt ist immer der höchste oder tiefste Punkt der Parabel.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="darstellungen">
+  <h2><span class="num">2.</span>Die drei Darstellungsformen</h2>
+  <p class="lead">Eine quadratische Funktion lässt sich auf drei Wegen darstellen — als Funktionsgleichung, als Wertetabelle und als Graph. Du solltest zwischen ihnen wechseln können.</p>
+
+  <table class="darstellung">
+    <thead>
+      <tr>
+        <th style="width:25%">Darstellung</th>
+        <th>Was sie zeigt</th>
+        <th style="width:25%">Wann sie nützt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Funktionsgleichung</strong><br>z.&nbsp;B. $f(x)=x^2-4x+3$</td>
+        <td>Berechnung beliebiger Funktionswerte; Ablesen von Streckung und $y$-Achsenabschnitt.</td>
+        <td>für Rechnungen und algebraische Umformungen</td>
+      </tr>
+      <tr>
+        <td><strong>Wertetabelle</strong></td>
+        <td>einzelne $x$- und zugehörige $y$-Werte</td>
+        <td>zum Zeichnen des Graphen oder zur Datenübersicht</td>
+      </tr>
+      <tr>
+        <td><strong>Graph</strong> (Parabel)</td>
+        <td>Verlauf, Scheitelpunkt, Nullstellen, Symmetrie auf einen Blick</td>
+        <td>für anschauliches Verständnis und Interpretation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Beispiel: $f(x) = x^2 - 4x + 3$</h3>
+
+  <div class="row">
+    <div>
+      <h4>Wertetabelle</h4>
+      <table class="werte">
+        <tr><th>$x$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th>$f(x)$</th><td>3</td><td>0</td><td>-1</td><td>0</td><td>3</td></tr>
+      </table>
+      <p style="font-size:14px; color:var(--muted)">Berechnung von $f(2)$:<br>$f(2) = 2^2 - 4\cdot 2 + 3 = 4 - 8 + 3 = -1$</p>
+    </div>
+
+    <div class="graph-container">
+      <h4 style="text-align:left">Graph</h4>
+      <svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" aria-label="Parabel f(x) = x² - 4x + 3">
+        <!-- Gitter -->
+        <defs>
+          <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#eee2cc" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="320" height="280" fill="url(#grid)"/>
+
+        <!-- Achsen -->
+        <line x1="20" y1="180" x2="310" y2="180" stroke="#1a1d24" stroke-width="1.5"/>
+        <line x1="50" y1="20" x2="50" y2="270" stroke="#1a1d24" stroke-width="1.5"/>
+
+        <!-- Pfeilspitzen -->
+        <polygon points="310,180 302,176 302,184" fill="#1a1d24"/>
+        <polygon points="50,20 46,28 54,28" fill="#1a1d24"/>
+
+        <!-- Achsenbeschriftung -->
+        <text x="312" y="195" font-size="12" font-style="italic">x</text>
+        <text x="35" y="20" font-size="12" font-style="italic">y</text>
+        <text x="38" y="195" font-size="11" fill="#5a5f6a">0</text>
+
+        <!-- x-Skala: Einheit = 30px, Nullpunkt bei x=50 -->
+        <g font-size="10" fill="#5a5f6a" text-anchor="middle">
+          <text x="80" y="195">1</text>
+          <text x="110" y="195">2</text>
+          <text x="140" y="195">3</text>
+          <text x="170" y="195">4</text>
+          <text x="200" y="195">5</text>
+        </g>
+        <!-- y-Skala -->
+        <g font-size="10" fill="#5a5f6a" text-anchor="end">
+          <text x="46" y="153">1</text>
+          <text x="46" y="123">2</text>
+          <text x="46" y="93">3</text>
+          <text x="46" y="63">4</text>
+          <text x="46" y="33">5</text>
+        </g>
+
+        <!-- Parabel: f(x) = x² - 4x + 3, Scheitel (2|-1) -->
+        <!-- Pixel: x_pixel = 50 + 30*x; y_pixel = 180 - 30*f(x) -->
+        <path d="M 35,300 Q 140,-90 245,300"
+              fill="none" stroke="#c2410c" stroke-width="2.5"
+              transform=""/>
+
+        <!-- Punkte: Nullstellen, Scheitel, y-Achsenabschnitt -->
+        <circle cx="80" cy="180" r="3.5" fill="#1a1d24"/>     <!-- (1|0) -->
+        <circle cx="140" cy="180" r="3.5" fill="#1a1d24"/>    <!-- (3|0) -->
+        <circle cx="110" cy="210" r="3.5" fill="#0f7a4a"/>    <!-- Scheitel (2|-1) -->
+        <circle cx="50" cy="90" r="3.5" fill="#1e3a8a"/>      <!-- (0|3) -->
+
+        <!-- Beschriftung -->
+        <text x="115" y="225" font-size="10" fill="#0f7a4a">S(2|-1)</text>
+        <text x="58" y="86" font-size="10" fill="#1e3a8a">y-Achsenabschnitt</text>
+      </svg>
+      <div class="caption">Scheitelpunkt $S(2\,|\,-1)$, Nullstellen bei $x=1$ und $x=3$.</div>
+    </div>
+  </div>
+
+  <!-- AUFGABEN -->
+  <div class="aufgabe niveau-1">
+    <span class="badge">Niveau 1 · Grundlagen</span>
+    <h4>Aufgabe 2.1 — Wertetabelle</h4>
+    <p>Erstelle eine Wertetabelle für $f(x) = x^2 - 2$ im Bereich $-2 \leq x \leq 2$ in ganzzahligen Schritten.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <table class="werte">
+        <tr><th>$x$</th><td>-2</td><td>-1</td><td>0</td><td>1</td><td>2</td></tr>
+        <tr><th>$f(x)$</th><td>2</td><td>-1</td><td>-2</td><td>-1</td><td>2</td></tr>
+      </table>
+      <p>Beispielrechnung: $f(-2) = (-2)^2 - 2 = 4 - 2 = 2$.</p>
+    </details>
+  </div>
+
+  <div class="aufgabe niveau-2">
+    <span class="badge">Niveau 2 · Vertiefung</span>
+    <h4>Aufgabe 2.2 — Vom Graphen zur Gleichung</h4>
+    <p>Eine Parabel hat den Scheitelpunkt $S(1\,|\,2)$ und verläuft durch den Punkt $P(3\,|\,10)$. Welcher Streckungsfaktor $a$ liegt vor? Bestimme die Funktionsgleichung in Scheitelpunktsform.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p>Ansatz mit Scheitelpunktsform: $f(x) = a(x-1)^2 + 2$.</p>
+      <p>Punkt einsetzen: $10 = a\cdot(3-1)^2 + 2 = 4a + 2$.</p>
+      <p>Auflösen: $4a = 8 \;\Rightarrow\; a = 2$.</p>
+      <p><strong>Ergebnis:</strong> $f(x) = 2(x-1)^2 + 2$.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="scheitelpunktsform">
+  <h2><span class="num">3.</span>Die Scheitelpunktsform</h2>
+  <p class="lead">Die Scheitelpunktsform zeigt sofort, wo der Scheitel der Parabel liegt — ein riesiger Vorteil beim Zeichnen und Interpretieren.</p>
+
+  <div class="formel-box">
+    $$ f(x) = a\,(x - d)^2 + e $$
+  </div>
+
+  <p>Dabei ist <span class="key">$S(d \,|\, e)$</span> der Scheitelpunkt der Parabel.</p>
+
+  <h4>Verschiebungen der Normalparabel</h4>
+  <ul class="bullets">
+    <li>$d > 0$: Verschiebung um $d$ nach <em>rechts</em> &nbsp; · &nbsp; $d < 0$: nach links</li>
+    <li>$e > 0$: Verschiebung um $e$ nach <em>oben</em> &nbsp; · &nbsp; $e < 0$: nach unten</li>
+    <li>$a$ steckt oder staucht und kann die Parabel spiegeln (bei $a < 0$)</li>
+  </ul>
+
+  <div class="merkkasten">
+    <span class="label">Achtung Vorzeichen</span>
+    <p>In der Scheitelpunktsform $f(x) = a(x-d)^2 + e$ ist die $x$-Koordinate des Scheitels $\mathbf{+d}$, nicht $-d$. Beispiel: Bei $f(x) = (x-3)^2 + 1$ liegt der Scheitel bei $S(3\,|\,1)$, bei $f(x) = (x+3)^2 + 1$ bei $S(-3\,|\,1)$.</p>
+  </div>
+
+  <div class="aufgabe niveau-1">
+    <span class="badge">Niveau 1 · Grundlagen</span>
+    <h4>Aufgabe 3.1 — Scheitel ablesen</h4>
+    <p>Gib jeweils den Scheitelpunkt und die Öffnungsrichtung an:</p>
+    <ol type="a">
+      <li>$f(x) = (x-2)^2 + 5$</li>
+      <li>$g(x) = -(x+1)^2 - 3$</li>
+      <li>$h(x) = 0{,}5(x-4)^2$</li>
+    </ol>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <ul class="bullets">
+        <li>a) $S(2\,|\,5)$, nach oben geöffnet ($a=1$).</li>
+        <li>b) $S(-1\,|\,-3)$, nach unten geöffnet ($a=-1$).</li>
+        <li>c) $S(4\,|\,0)$, nach oben geöffnet, gestaucht ($a=0{,}5$).</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="aufgabe niveau-2">
+    <span class="badge">Niveau 2 · Vertiefung</span>
+    <h4>Aufgabe 3.2 — Gleichung aus Eigenschaften</h4>
+    <p>Eine nach unten geöffnete Parabel hat den Scheitel $S(-2\,|\,3)$ und ist gegenüber der Normalparabel um den Faktor $3$ gestreckt. Stelle die Funktionsgleichung in Scheitelpunktsform <em>und</em> in Normalform auf.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p>Da nach unten geöffnet und um Faktor 3 gestreckt: $a = -3$.</p>
+      <p>Scheitelpunktsform: $f(x) = -3\,(x+2)^2 + 3$.</p>
+      <p>Ausmultiplizieren in Normalform:</p>
+      <p>$f(x) = -3\,(x^2 + 4x + 4) + 3 = -3x^2 - 12x - 12 + 3 = -3x^2 - 12x - 9$.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="qe">
+  <h2><span class="num">4.</span>Quadratische Ergänzung — von Normalform zu Scheitelpunktsform</h2>
+  <p class="lead">Mit der quadratischen Ergänzung formst du $f(x) = ax^2+bx+c$ in die Scheitelpunktsform um. Dabei nutzt du die <strong>1. binomische Formel</strong>.</p>
+
+  <div class="merkkasten">
+    <span class="label">Binomische Formeln (Erinnerung)</span>
+    <p>
+      1. Formel: &nbsp; $(a+b)^2 = a^2 + 2ab + b^2$<br>
+      2. Formel: &nbsp; $(a-b)^2 = a^2 - 2ab + b^2$<br>
+      3. Formel: &nbsp; $(a+b)(a-b) = a^2 - b^2$
+    </p>
+  </div>
+
+  <h3>Vorgehen bei $a = 1$</h3>
+  <ol class="schritte">
+    <li>Die ersten beiden Glieder $x^2 + bx$ betrachten.</li>
+    <li>Die <strong>Hälfte von $b$</strong> bilden, sie quadrieren: $\left(\tfrac{b}{2}\right)^2$.</li>
+    <li>Diesen Term <em>addieren und subtrahieren</em> (Wert verändert sich nicht).</li>
+    <li>Die ersten drei Glieder mit der binomischen Formel zusammenfassen.</li>
+    <li>Restliche Zahlen verrechnen → Scheitelpunktsform.</li>
+  </ol>
+
+  <h3>Beispiel: $f(x) = x^2 - 6x + 11$</h3>
+  <div class="formel-box">
+    $$
+    \begin{aligned}
+    f(x) &= x^2 - 6x + 11 \\
+         &= x^2 - 6x \;{\color{#c2410c} +\,9 - 9}\; + 11 \quad \text{(Hälfte von $-6$ ist $-3$, $(-3)^2 = 9$)}\\
+         &= \underbrace{(x^2 - 6x + 9)}_{(x-3)^2} - 9 + 11 \\
+         &= (x-3)^2 + 2
+    \end{aligned}
+    $$
+  </div>
+  <p>Scheitelpunkt: <span class="key">$S(3\,|\,2)$</span>.</p>
+
+  <h3>Vorgehen bei $a \neq 1$</h3>
+  <p>Bei einem Streckungsfaktor $a$ <strong>klammerst du $a$ zuerst aus</strong> den ersten beiden Termen aus, machst dann die quadratische Ergänzung im Inneren der Klammer und multiplizierst $a$ am Ende wieder hinein.</p>
+
+  <h3>Beispiel: $f(x) = 2x^2 + 8x + 5$</h3>
+  <div class="formel-box">
+    $$
+    \begin{aligned}
+    f(x) &= 2x^2 + 8x + 5 \\
+         &= 2\bigl(x^2 + 4x\bigr) + 5 \\
+         &= 2\bigl(x^2 + 4x \;{\color{#c2410c}+\,4-4}\bigr) + 5 \\
+         &= 2\bigl((x+2)^2 - 4\bigr) + 5 \\
+         &= 2(x+2)^2 - 8 + 5 \\
+         &= 2(x+2)^2 - 3
+    \end{aligned}
+    $$
+  </div>
+  <p>Scheitelpunkt: <span class="key">$S(-2\,|\,-3)$</span>.</p>
+
+  <div class="aufgabe niveau-1">
+    <span class="badge">Niveau 1 · Grundlagen</span>
+    <h4>Aufgabe 4.1 — Quadratische Ergänzung mit $a=1$</h4>
+    <p>Forme $f(x) = x^2 + 4x - 1$ in die Scheitelpunktsform um und gib den Scheitelpunkt an.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      $$
+      \begin{aligned}
+      f(x) &= x^2 + 4x - 1 \\
+           &= x^2 + 4x + 4 - 4 - 1 \\
+           &= (x+2)^2 - 5
+      \end{aligned}
+      $$
+      <p>Scheitelpunkt: $S(-2\,|\,-5)$.</p>
+    </details>
+  </div>
+
+  <div class="aufgabe niveau-2">
+    <span class="badge">Niveau 2 · Vertiefung</span>
+    <h4>Aufgabe 4.2 — Quadratische Ergänzung mit $a \neq 1$</h4>
+    <p>Bestimme den Scheitelpunkt von $g(x) = -3x^2 + 12x - 7$ durch quadratische Ergänzung.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      $$
+      \begin{aligned}
+      g(x) &= -3x^2 + 12x - 7 \\
+           &= -3\bigl(x^2 - 4x\bigr) - 7 \\
+           &= -3\bigl(x^2 - 4x + 4 - 4\bigr) - 7 \\
+           &= -3\bigl((x-2)^2 - 4\bigr) - 7 \\
+           &= -3(x-2)^2 + 12 - 7 \\
+           &= -3(x-2)^2 + 5
+      \end{aligned}
+      $$
+      <p>Scheitelpunkt: $S(2\,|\,5)$. Die Parabel ist nach unten geöffnet — der Scheitel ist also ein Hochpunkt.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="nullstellen">
+  <h2><span class="num">5.</span>Nullstellen mit der p-q-Formel</h2>
+  <p class="lead">Nullstellen sind die $x$-Werte, an denen der Graph die $x$-Achse schneidet — also die Lösungen der Gleichung $f(x)=0$.</p>
+
+  <h3>Die p-q-Formel</h3>
+  <p>Die p-q-Formel funktioniert für Gleichungen in <strong>Normalform mit $a=1$</strong>:</p>
+  <div class="formel-box">
+    $$ x^2 + p x + q = 0 \quad\Longrightarrow\quad x_{1,2} = -\frac{p}{2} \pm \sqrt{\left(\frac{p}{2}\right)^2 - q} $$
+  </div>
+
+  <div class="merkkasten">
+    <span class="label">Vorbereitung</span>
+    <p>Falls $a \neq 1$, teile zuerst die ganze Gleichung durch $a$, damit vor $x^2$ eine $1$ steht. Erst dann liest du $p$ und $q$ ab.</p>
+  </div>
+
+  <h4>Anzahl der Nullstellen — die Diskriminante</h4>
+  <p>Der Term unter der Wurzel heißt Diskriminante: $D = \left(\tfrac{p}{2}\right)^2 - q$.</p>
+  <ul class="bullets">
+    <li>$D > 0$: zwei Nullstellen</li>
+    <li>$D = 0$: genau eine Nullstelle (die Parabel berührt die $x$-Achse — Scheitel liegt auf ihr)</li>
+    <li>$D < 0$: keine Nullstelle (Wurzel aus negativer Zahl ist nicht definiert)</li>
+  </ul>
+
+  <h3>Beispiel: $x^2 - 6x + 8 = 0$</h3>
+  <p>Hier ist $p = -6$ und $q = 8$.</p>
+  <div class="formel-box">
+    $$
+    \begin{aligned}
+    x_{1,2} &= -\frac{-6}{2} \pm \sqrt{\left(\frac{-6}{2}\right)^2 - 8} \\
+            &= 3 \pm \sqrt{9 - 8} \\
+            &= 3 \pm 1
+    \end{aligned}
+    $$
+  </div>
+  <p>Also: $x_1 = 4$ und $x_2 = 2$.</p>
+
+  <div class="aufgabe niveau-1">
+    <span class="badge">Niveau 1 · Grundlagen</span>
+    <h4>Aufgabe 5.1 — Standard-Anwendung</h4>
+    <p>Bestimme die Nullstellen von $f(x) = x^2 + 2x - 8$.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p>$p = 2$, $q = -8$.</p>
+      $$
+      x_{1,2} = -\frac{2}{2} \pm \sqrt{\left(\frac{2}{2}\right)^2 - (-8)} = -1 \pm \sqrt{1 + 8} = -1 \pm 3
+      $$
+      <p>Nullstellen: $x_1 = 2$ und $x_2 = -4$.</p>
+    </details>
+  </div>
+
+  <div class="aufgabe niveau-2">
+    <span class="badge">Niveau 2 · Vertiefung</span>
+    <h4>Aufgabe 5.2 — mit $a \neq 1$</h4>
+    <p>Bestimme die Nullstellen von $g(x) = 2x^2 - 4x - 6$.</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p>Gleichsetzen und durch $2$ teilen, damit $a=1$:</p>
+      $$
+      2x^2 - 4x - 6 = 0 \quad\big|\;:2 \quad\Longrightarrow\quad x^2 - 2x - 3 = 0
+      $$
+      <p>Jetzt ist $p=-2$, $q=-3$.</p>
+      $$
+      x_{1,2} = 1 \pm \sqrt{1 - (-3)} = 1 \pm \sqrt{4} = 1 \pm 2
+      $$
+      <p>Nullstellen: $x_1 = 3$ und $x_2 = -1$.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="textaufgaben">
+  <h2><span class="num">6.</span>Textaufgaben — von der Realität zur Funktion</h2>
+  <p class="lead">In Textaufgaben tauchen quadratische Funktionen oft bei <em>Wurfbewegungen</em>, <em>Brücken</em>, <em>Flächen</em> und <em>Gewinn-/Kostenrechnungen</em> auf. Die Strategie ist immer ähnlich.</p>
+
+  <h3>Strategie</h3>
+  <ol class="schritte">
+    <li>Sachverhalt verstehen und Skizze machen, Variablen festlegen.</li>
+    <li>Die Funktionsgleichung aus der Aufgabenstellung ablesen oder aufstellen.</li>
+    <li>Frage in die Mathesprache übersetzen: Höchster Punkt → <em>Scheitel</em>; trifft den Boden → <em>Nullstelle</em>; Anfangswert → $f(0)$.</li>
+    <li>Mit den passenden Werkzeugen (quadratische Ergänzung, p-q-Formel) lösen.</li>
+    <li>Antwortsatz mit Einheit formulieren und auf Sinnhaftigkeit prüfen.</li>
+  </ol>
+
+  <div class="aufgabe niveau-1">
+    <span class="badge">Niveau 1 · Grundlagen</span>
+    <h4>Aufgabe 6.1 — Wurfaufgabe</h4>
+    <p>Ein Ball wird von einem $1{,}5\,\text{m}$ hohen Punkt geworfen. Seine Höhe in Metern in Abhängigkeit von der waagerechten Entfernung $x$ (in Metern) wird durch
+    $$h(x) = -0{,}25\,x^2 + 2x + 1{,}5$$
+    beschrieben.</p>
+    <p><strong>a)</strong> Wie hoch fliegt der Ball maximal?<br>
+       <strong>b)</strong> Bei welcher Entfernung schlägt er auf dem Boden auf?</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p><strong>a) Maximalhöhe = $y$-Koordinate des Scheitels.</strong></p>
+      <p>Quadratische Ergänzung:</p>
+      $$
+      \begin{aligned}
+      h(x) &= -0{,}25(x^2 - 8x) + 1{,}5 \\
+           &= -0{,}25(x^2 - 8x + 16 - 16) + 1{,}5 \\
+           &= -0{,}25(x-4)^2 + 4 + 1{,}5 \\
+           &= -0{,}25(x-4)^2 + 5{,}5
+      \end{aligned}
+      $$
+      <p>Scheitel $S(4\,|\,5{,}5)$. Der Ball erreicht eine maximale Höhe von $5{,}5\,\text{m}$ nach $4\,\text{m}$ Wurfweite.</p>
+
+      <p><strong>b) Aufschlag = Nullstelle.</strong></p>
+      <p>Setze $h(x)=0$ und teile durch $-0{,}25$:</p>
+      $$
+      -0{,}25x^2 + 2x + 1{,}5 = 0 \quad\big|\;:(-0{,}25)\quad\Longrightarrow\quad x^2 - 8x - 6 = 0
+      $$
+      $$
+      x_{1,2} = 4 \pm \sqrt{16 + 6} = 4 \pm \sqrt{22}
+      $$
+      <p>$\sqrt{22} \approx 4{,}69$. Also $x_1 \approx 8{,}69$ und $x_2 \approx -0{,}69$.</p>
+      <p>Negative Werte sind nicht sinnvoll. Antwort: Der Ball schlägt nach etwa $\mathbf{8{,}69\,\text{m}}$ auf dem Boden auf.</p>
+    </details>
+  </div>
+
+  <div class="aufgabe niveau-2">
+    <span class="badge">Niveau 2 · Vertiefung</span>
+    <h4>Aufgabe 6.2 — Maximaler Flächeninhalt</h4>
+    <p>Aus $40\,\text{m}$ Zaun soll ein <em>rechteckiges</em> Grundstück eingezäunt werden, wobei eine Seite an einer Hauswand verläuft (dort wird kein Zaun benötigt). Welche Maße liefern den maximalen Flächeninhalt?</p>
+    <details class="loesung">
+      <summary>Lösung anzeigen</summary>
+      <p>Die Hauswand bildet eine Seite. Sei $x$ die Länge der zur Wand parallelen Seite und $y$ die der beiden senkrechten Seiten.</p>
+      <p>Zaunbedingung: $x + 2y = 40 \;\Rightarrow\; x = 40 - 2y$.</p>
+      <p>Fläche: $A(y) = x \cdot y = (40-2y)\cdot y = -2y^2 + 40y$.</p>
+      <p>Scheitel der Parabel suchen — quadratische Ergänzung:</p>
+      $$
+      \begin{aligned}
+      A(y) &= -2(y^2 - 20y) \\
+           &= -2(y^2 - 20y + 100 - 100) \\
+           &= -2(y-10)^2 + 200
+      \end{aligned}
+      $$
+      <p>Scheitel: $S(10\,|\,200)$.</p>
+      <p>Also: $y = 10\,\text{m}$ und $x = 40 - 2\cdot 10 = 20\,\text{m}$.</p>
+      <p><strong>Antwort:</strong> Das Grundstück sollte $20\,\text{m} \times 10\,\text{m}$ groß sein und liefert dann den maximalen Flächeninhalt von $200\,\text{m}^2$.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="cheatsheet">
+  <h2><span class="num">7.</span>Spickzettel</h2>
+  <p class="lead">Alle wichtigen Formeln auf einen Blick.</p>
+
+  <table class="darstellung">
+    <tbody>
+      <tr>
+        <th style="width:35%">Normalform</th>
+        <td>$f(x) = ax^2 + bx + c$</td>
+      </tr>
+      <tr>
+        <th>Scheitelpunktsform</th>
+        <td>$f(x) = a(x-d)^2 + e$ &nbsp;&nbsp; mit $S(d\,|\,e)$</td>
+      </tr>
+      <tr>
+        <th>1. binomische Formel</th>
+        <td>$(a+b)^2 = a^2 + 2ab + b^2$</td>
+      </tr>
+      <tr>
+        <th>2. binomische Formel</th>
+        <td>$(a-b)^2 = a^2 - 2ab + b^2$</td>
+      </tr>
+      <tr>
+        <th>p-q-Formel</th>
+        <td>$x_{1,2} = -\dfrac{p}{2} \pm \sqrt{\left(\dfrac{p}{2}\right)^2 - q}$ &nbsp; (für $x^2+px+q=0$)</td>
+      </tr>
+      <tr>
+        <th>Scheitel direkt aus Normalform</th>
+        <td>$x_S = -\dfrac{b}{2a}$, &nbsp; $y_S = f(x_S)$</td>
+      </tr>
+      <tr>
+        <th>Diskriminante</th>
+        <td>$D = \left(\dfrac{p}{2}\right)^2 - q$ &nbsp;—&nbsp; $D > 0$: 2 Nullstellen, $D=0$: 1, $D<0$: 0</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  Zusammenfassung Mathematik · Klasse 10 · NRW &nbsp;|&nbsp; Quadratische Funktionen
+</footer>
+
+</div>
+</body>
+</html>
